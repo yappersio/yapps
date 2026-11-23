@@ -1,0 +1,8 @@
+# Built apps
+*.xdc
+dist/
+
+# Tooling noise
+node_modules/
+.DS_Store
+Thumbs.db
