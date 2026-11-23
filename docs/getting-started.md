@@ -136,8 +136,13 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const text = input.value.trim();
   if (!text || !canWrite) return;
+  const update = { text, by: me, at: Date.now() };
   try {
-    host.sendUpdate({ text, by: me, at: Date.now() }, `${me}: ${text.slice(0, 60)}`);
+    if (live) {
+      host.sendUpdate(update, `${me}: ${text.slice(0, 60)}`);
+    } else {
+      apply({ payload: update });
+    }
     input.value = "";
     status.textContent = "Sent.";
   } catch (_) {
