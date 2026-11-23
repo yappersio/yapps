@@ -108,7 +108,7 @@ A Yapp also must not:
 - hide what it shares with the chat
 - send tracking identifiers or contact data in an update
 
-If a Yapp asks for any of these, close it with **Close app** and do not continue. Report it through the [community list](../community/README.md) or to the Yappers team.
+If a Yapp asks for any of these, close it with **Close app** and do not continue. Report it in this repository's issue tracker or to the Yappers team.
 
 ## What a Yapp may ask for
 
@@ -133,7 +133,7 @@ The host verifies who sent an update, but it does not filter what the update say
 
 ## Reporting a problem
 
-If an app asks for recovery words, tries to escape the sandbox, or impersonates Yappers, do not open it again. Report it with the app name, where you got it, and what it asked for. The community process is described in [`community/README.md`](../community/README.md).
+If an app asks for recovery words, tries to escape the sandbox, or impersonates Yappers, do not open it again. Report it in this repository's issue tracker with the app name, where you got it, and what it asked for.
 
 ## Related
 
