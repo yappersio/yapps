@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- MIT License. Copyright (c) 2026 Yappers contributors. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Hello, Yapp</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Hello, Yapp</h1>
+      <p id="intro" class="intro"></p>
+      <form id="greet-form" class="greet-form">
+        <label class="sr-only" for="greeting">Your greeting</label>
+        <input id="greeting" type="text" maxlength="200" autocomplete="off" placeholder="Say something nice" />
+        <button id="send" type="submit">Send</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <ul id="greetings" class="greetings"></ul>
+      <p id="empty" class="empty">No greetings yet. Be the first.</p>
+      <p id="preview" class="preview" hidden>
+        Preview mode. Open this app in Yappers to share greetings with the chat.
+      </p>
+    </main>
+    <script src="main.js" defer></script>
+  </body>
+</html>

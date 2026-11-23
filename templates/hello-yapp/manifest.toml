@@ -1,0 +1,9 @@
+# MIT License. Copyright (c) 2026 Yappers contributors.
+name = "Hello, Yapp"
+description = "A tiny greeting app for a chat."
+version = "1.0.0"
+source_code_url = "https://github.com/yappersio/yapps/tree/main/templates/hello-yapp"
+
+[yappers]
+min_api = 1
+required = []

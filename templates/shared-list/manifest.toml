@@ -1,0 +1,9 @@
+# MIT License. Copyright (c) 2026 Yappers contributors.
+name = "Shared List"
+description = "A shared checklist for a chat."
+version = "1.0.0"
+source_code_url = "https://github.com/yappersio/yapps/tree/main/templates/shared-list"
+
+[yappers]
+min_api = 1
+required = []
