@@ -14,9 +14,9 @@ The standard is defined at [webxdc.org/docs](https://webxdc.org/docs/) and its [
 | `webxdc.setUpdateListener(callback, serial)` | Supported | Replays stored updates after `serial`, then live updates. |
 | `webxdc.sendUpdateInterval` | Supported | `1000` (milliseconds). |
 | `webxdc.sendUpdateMaxSize` | Supported | `16000` (bytes). |
-| `webxdc.joinRealtimeChannel()` | Supported, limited | One channel per view; 128,000-byte frames; not available in group text channels. |
+| `webxdc.joinRealtimeChannel()` | Supported, limited | One channel per view; 128,000-byte frames; DMs, groups, Space text channels and app rooms. |
 | `webxdc.sendToChat(...)` | **Missing** | Calling it throws `TypeError`. |
-| `webxdc.importFiles(...)` | **Missing** | Calling it throws `TypeError`. |
+| `webxdc.importFiles(filter)` | Supported, limited | After a user gesture; up to 8 files, 32 MB each, 64 MB in all. |
 | `webxdc.yappers` | Supported | Yappers extensions, API 1. Read-only. |
 
 `window.webxdc` is frozen. Do not replace or patch its members.
@@ -133,7 +133,7 @@ if (new TextEncoder().encode(JSON.stringify(update)).length > webxdc.sendUpdateM
 
 ### `webxdc.joinRealtimeChannel()`
 
-Opens one live channel for this view. Realtime is for low-latency messages such as cursor positions, typing indicators or game moves. It is not stored and not replayed. Use `sendUpdate` for anything that must survive.
+Opens one live channel for this view. Realtime is for low-latency messages such as cursor positions, typing indicators or game moves. It is not stored and not replayed. Use `sendUpdate` for anything that must survive. [Shared state and realtime](shared-state-realtime.md) shows how to combine the two.
 
 ```js
 const channel = webxdc.joinRealtimeChannel();
@@ -164,7 +164,6 @@ Limits and behaviour:
 - Frames are at most **128,000 bytes**.
 - Realtime is best effort. A frame sent before `joined` resolves, while offline, or while the network is busy is dropped. Nothing is queued for later.
 - `joined` can reject with:
-  - `"unsupported"` — the app runs in a group text channel; only DMs and Space app rooms have a live session.
   - `"busy"` — this device is in a voice or DM call.
   - `"full"` — the app room's live session is at capacity.
   - `"unavailable"` — no network, a locked chat, or the app was closed.
@@ -185,11 +184,18 @@ if (typeof webxdc.sendToChat === "function") {
 }
 ```
 
-### `webxdc.importFiles(...)`
+### `webxdc.importFiles(filter)`
 
-Not provided, for the same reason. `webxdc.importFiles` is `undefined`.
+Asks the person to pick local files and resolves with `File` objects. Call it from a click or tap; without a user gesture it rejects. The optional `filter` takes `mimeTypes` (such as `"video/*"`), `extensions` (such as `".mp4"`) and `multiple`. At most 8 files, 32 MB each and 64 MB in all; the picked files stay on this device unless your app sends something about them.
 
-Do not build a core flow around either member. They are listed in the [roadmap](roadmap.md) as future work, with no date.
+```js
+button.addEventListener("click", async () => {
+  const [file] = await webxdc.importFiles({ mimeTypes: ["video/*", "audio/*"] });
+  if (file) video.src = URL.createObjectURL(file);
+});
+```
+
+Do not build a core flow around `sendToChat`. It is listed in the [roadmap](roadmap.md) as future work, with no date.
 
 ## Yappers extensions (API 1)
 
@@ -226,7 +232,7 @@ Where the app is running:
 | `"group"` | A group chat, including an app in a Space text channel. |
 | `"room"` | A Space app room. |
 
-Use it to adjust wording or features. Do not assume that `"group"` means the app has a realtime channel: group text channels do not.
+Use it to adjust wording or features. Every context has a realtime channel; `joined` still tells you whether this device got it.
 
 ### `webxdc.yappers.canWrite`
 

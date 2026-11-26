@@ -133,12 +133,12 @@ Open the app in a place where your member cannot write, such as a read-only chan
 
 ### Realtime check
 
-In a DM or a Space app room:
+In a DM, a group, a Space text channel or a Space app room:
 
 1. Join the channel and wait for `channel.joined`.
 2. Send a small frame and confirm it arrives on the other side.
 3. Look for **Live** in Yappers' chrome.
-4. Try the same app in a group text channel. `joined` should reject with `"unsupported"`; the app should still work through `sendUpdate`.
+4. Join a voice call on the same device and open the app in a Space app room. `joined` should reject with `"busy"`; the app should still work through `sendUpdate`.
 
 Realtime is best effort. Do not test it by requiring every frame to arrive; test that the app stays usable when a frame is dropped.
 

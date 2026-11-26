@@ -30,6 +30,7 @@ node scripts/pack.mjs my-yapp --out dist/my-yapp.xdc
 - [Getting started](docs/getting-started.md) — build, pack and test "Hello, Yapp".
 - [API](docs/api.md) — every `window.webxdc` member in Yappers, with examples, then the Yappers extensions (API 1).
 - [Manifest](docs/manifest.md) — `manifest.toml`, standard fields and the `[yappers]` table.
+- [Shared state and realtime](docs/shared-state-realtime.md) — durable state in updates, the fast path in realtime, late joiners and clock offsets.
 - [Testing](docs/testing.md) — test locally, then in Yappers.
 - [Design guidelines](docs/design-guidelines.md) — small, fast, offline, mobile-friendly, light and dark.
 - [Security](docs/security.md) — the sandbox, the trust card, and what a Yapp must never ask for.

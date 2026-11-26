@@ -35,7 +35,7 @@ A future wallet capability has been discussed. It is not available, not specifie
 
 ### Standard host actions
 
-`webxdc.sendToChat(...)` and `webxdc.importFiles(...)` are standard webxdc members, but Yappers does not provide them yet. Calling them throws `TypeError`. Feature-detect before use, and keep the core flow working without them.
+`webxdc.sendToChat(...)` is a standard webxdc member, but Yappers does not provide it yet. Calling it throws `TypeError`. Feature-detect before use, and keep the core flow working without it. (`webxdc.importFiles(...)` is available; see the [API](api.md).)
 
 ### `update_url`
 
