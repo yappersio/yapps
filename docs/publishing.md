@@ -85,7 +85,9 @@ https://yappers.io/yapps/catalog.sig
 
 Yappers verifies the signature with a pinned public key before it trusts any entry. The catalog pins each app's version, download URL, size, SHA-256 and minimum host API. A catalog fetch happens only when a person asks to browse the catalog; nothing is fetched in the background.
 
-**Inclusion in the signed official catalog is decided by the Yappers team.** It is not automatic and not guaranteed by a merged community pull request. The team may review the source, the release, the manifest, the app's network behaviour and its fit for the catalog. They may ask for a new build, metadata or a different release URL.
+The signed catalog also carries a `generation` number that rises with every signing. Yappers remembers the highest generation it accepted and refuses an older catalog, so an old copy served again can never bring back an app that was removed or replaced. Every icon and `.xdc` the catalog names is served from `https://yappers.io/yapps/`: when your app is accepted, the team copies your release file there, and Yappers downloads it only from that host and only when its size and SHA-256 match the catalog.
+
+**Inclusion in the signed official catalog is decided by the Yappers team.** It is not automatic and not guaranteed by a merged community pull request. The team may review the source, the release, the manifest, the app's network behaviour and its fit for the catalog. They may ask for a new build or new metadata.
 
 If an app is accepted, the team adds it to the signed catalog. You do not need to host or sign the catalog yourself. Do not claim that your app is "official" or "verified by Yappers" before it appears there.
 
